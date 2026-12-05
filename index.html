@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXUS VAULT v0.1</title>
+<style>
+:root{--bg:#05060a;--panel:rgba(18,20,30,.72);--ink:#eef1f8;--mute:#8b93a7;--ember:#ff6a2b;--gold:#ffc766;--cy:#5ee7ff;--line:rgba(255,255,255,.1);--hd:'Unbounded','Trebuchet MS',sans-serif;--ui:'Chakra Petch','Segoe UI',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--ui);overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(700px 420px at 12% -5%,rgba(255,106,43,.28),transparent 70%),radial-gradient(640px 400px at 92% 0%,rgba(120,90,255,.22),transparent 70%)}
+.floor{position:fixed;left:-30%;right:-30%;bottom:-8vh;height:62vh;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(94,231,255,.2) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(94,231,255,.2) 0 1px,transparent 1px 60px);background-size:60px 60px;transform:perspective(500px) rotateX(64deg);transform-origin:50% 100%;animation:fl 3s linear infinite;-webkit-mask-image:linear-gradient(0deg,#000,transparent 80%);mask-image:linear-gradient(0deg,#000,transparent 80%)}
+@keyframes fl{to{background-position:0 60px}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 18px 80px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font:800 17px var(--hd);letter-spacing:.06em}
+.logo small{display:block;font:500 10px var(--ui);letter-spacing:.3em;color:var(--mute)}
+.cube{width:26px;height:26px;margin:6px 8px;transform-style:preserve-3d;animation:rot 9s linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid var(--gold);background:rgba(255,106,43,.16)}
+.cube i:nth-child(1){transform:translateZ(13px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(13px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(13px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(13px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(13px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(13px)}
+@keyframes rot{to{transform:rotateX(360deg) rotateY(360deg)}}
+.sp{flex:1}
+.local #au,.local #bF{display:none}#ex{display:none}.local:not(.ro) #ex{display:inline-block}
+.badge{font:700 11px var(--ui);letter-spacing:.2em;padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--cy);background:rgba(94,231,255,.08)}.ro .badge{color:var(--gold)}.ro #up,.ro #dz,.ro #sheet .own{display:none}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a;margin-right:8px;animation:fy 2s infinite}.ro-txt{margin:0;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.search{display:flex;align-items:center;gap:8px;min-width:220px;flex:1;max-width:420px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;padding:12px 0}.search kbd{font:600 11px var(--ui);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.btn{font:600 13px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;backdrop-filter:blur(10px);transition:transform .15s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}.btn.hot{color:#1a0c03;border:0;background:linear-gradient(135deg,var(--gold),var(--ember));box-shadow:0 8px 28px rgba(255,106,43,.4)}.btn.red{border-color:#ff4d6d;color:#ff8da1}
+h1{font:800 clamp(30px,6vw,58px)/1.02 var(--hd);margin:34px 0 8px;letter-spacing:-.01em}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--ember) 45%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:560px;margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile{position:relative;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));backdrop-filter:blur(12px);overflow:hidden}
+.tile b{display:block;font:800 28px var(--hd)}.tile span{font-size:11px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
+.ring{position:absolute;right:14px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:conic-gradient(var(--ember) calc(var(--p,0)*1%),rgba(255,255,255,.1) 0);-webkit-mask:radial-gradient(circle 20px,transparent 98%,#000 100%);mask:radial-gradient(circle 20px,transparent 98%,#000 100%)}
+.dz{position:relative;border-radius:26px;padding:2px;overflow:hidden;cursor:pointer;margin-bottom:22px}
+.dz::before{content:"";position:absolute;inset:-80%;background:conic-gradient(from 0deg,transparent 0 55%,var(--ember),var(--gold),var(--cy),transparent);animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dz>div{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:left;padding:30px 24px;border-radius:24px;background:radial-gradient(500px 160px at 50% 0%,rgba(255,106,43,.14),transparent 70%),#0a0b11}
+.orb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#1a0c03;background:radial-gradient(circle at 32% 28%,#fff0c8,var(--gold) 45%,var(--ember));box-shadow:0 0 40px rgba(255,106,43,.6);animation:fy 3s ease-in-out infinite}
+@keyframes fy{50%{transform:translateY(-6px)}}
+.dz h2{font:800 20px var(--hd);margin:0 0 4px}.dz p{margin:0;color:var(--mute)}
+.drag .dz{transform:scale(1.015);box-shadow:0 0 80px rgba(255,106,43,.45)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{font:600 12px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;background:var(--panel)}
+.chip.on{color:#1a0c03;background:var(--gold);border-color:var(--gold)}
+select{font:600 12px var(--ui);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;perspective:1100px}
+.card{--k:var(--gold);--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;padding:12px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015));backdrop-filter:blur(12px);cursor:pointer;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s ease-out,border-color .25s,box-shadow .3s;overflow:hidden;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(16px) rotateX(18deg)}}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 60%)}
+.card:hover{border-color:var(--k);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px color-mix(in srgb,var(--k) 35%,transparent)}
+.th{height:130px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 30%,#0c0d14),#0c0d14);border:1px solid color-mix(in srgb,var(--k) 40%,transparent)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th b{font:800 30px var(--hd);color:var(--k);text-shadow:1px 1px 0 #0006,2px 2px 0 color-mix(in srgb,var(--k) 50%,#000),4px 4px 0 color-mix(in srgb,var(--k) 25%,#000),0 0 24px var(--k);transform:perspective(300px) rotateX(18deg) rotateY(-14deg)}
+.card h3{font:600 15px/1.25 var(--ui);margin:10px 2px 2px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m{margin:0 2px;font-size:12px;color:var(--mute)}
+.tg{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0}.tg span{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(94,231,255,.1);color:var(--cy)}
+.star{position:absolute;right:20px;top:20px;z-index:2;border:0;border-radius:50%;width:30px;height:30px;background:#000a;color:var(--gold);cursor:pointer;font-size:15px}
+.del{position:absolute;left:20px;top:20px;z-index:2;border:0;border-radius:99px;min-width:30px;height:30px;padding:0 9px;background:#000a;color:#ff8da1;cursor:pointer;font:600 12px var(--ui);opacity:0;transition:opacity .2s,background .2s}.card:hover .del,.del.arm{opacity:1}.del.arm{background:#ff4d6d;color:#fff}@media(hover:none){.del{opacity:1}}
+.list #grid{grid-template-columns:1fr;gap:10px}.list .card{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;align-items:center}.list .th{height:56px;grid-row:span 3}.list .th b{font-size:15px}.list .card h3{margin:0}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mute)}
+#modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,3,6,.78);backdrop-filter:blur(10px)}
+#modal.on{display:flex}
+.sheet{width:min(1040px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.25fr 1fr;border-radius:24px;border:1px solid var(--line);background:#0b0c13;box-shadow:0 40px 120px #000;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(14deg) scale(.94)}}
+.pv{min-height:300px;background:#07080c;display:grid;place-items:center;overflow:hidden}.pv iframe,.pv img,.pv video{width:100%;height:100%;min-height:420px;border:0;object-fit:contain}.pv pre{margin:0;padding:16px;width:100%;max-height:480px;overflow:auto;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:#cfe}
+.pv .big{font:800 56px var(--hd);color:var(--k,var(--gold));text-shadow:3px 3px 0 #000,0 0 30px var(--k,var(--gold))}
+.ed{padding:20px;display:flex;flex-direction:column;gap:10px}.ed label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.ed input,.ed textarea{width:100%;font:inherit;color:var(--ink);background:#05060a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}.ed input:focus,.ed textarea:focus{border-color:var(--gold)}
+.ed textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap}.info{font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);z-index:30;opacity:0;padding:12px 20px;border-radius:99px;background:#14161f;border:1px solid var(--gold);transition:.35s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}.search kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.hist{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto}.hi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;background:#05060a}.hi b{color:var(--gold);font-weight:600}.hi span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi button{font:600 11px var(--ui);letter-spacing:.1em;color:var(--cy);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
+#setup{display:none;margin-bottom:22px;padding:22px;border-radius:22px;border:1px solid var(--gold);background:linear-gradient(145deg,rgba(255,199,102,.1),rgba(255,255,255,.02));backdrop-filter:blur(12px)}#setup.on{display:block}#setup h2{font:800 20px var(--hd);margin:0 0 6px}#setup p{color:var(--mute);margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}.fg label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block}.fg input{width:100%;margin-top:4px;font:inherit;color:var(--ink);background:#05060a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}.fg input:focus{border-color:var(--gold)}
+.how{margin:0 0 18px;padding:12px 16px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);font-size:14px}.how b{color:var(--gold)}.spin{animation:sp 1s linear infinite;display:inline-block}
+</style></head><body>
+<div class="bg"></div><div class="floor"></div>
+<div class="wrap">
+<header><div class="logo"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div>NEXUS VAULT<small>GITHUB SYNC · v0.1</small></div></div><div class="sp"></div><span class="badge" id="repo">NOT CONNECTED</span>
+<label class="search"><span>⌕</span><input id="q" placeholder="Search files…" autocomplete="off"><kbd>/</kbd></label>
+<button class="btn" id="rf" title="Check GitHub for updates">⟳</button><button class="btn" id="st" title="Repository settings">⚙</button><button class="btn" id="vw">▦ / ☰</button><button class="btn hot" id="up">＋ Upload</button></header>
+<h1>Always<br><span>up to date.</span></h1>
+<p class="lead">Every file here lives in a GitHub repository. Upload or replace a file there and this page shows the new version — with its full history — for everyone, and PDFs stay available offline.</p>
+<div id="setup"><h2>Connect your GitHub repository</h2><p>Use a public repository so everyone can view it. Only people with write access to the repo can add or change files.</p>
+<div class="fg"><div><label>Repository (user/name)</label><input id="fR" placeholder="paurush/my-files"></div><div><label>Folder</label><input id="fP" placeholder="files" value="files"></div><div><label>Branch</label><input id="fB" placeholder="main" value="main"></div><div><label>Token (private repos only)</label><input id="fT" type="password" placeholder="optional"></div></div><button class="btn hot" id="fS">Connect</button></div>
+<div class="how"><b>How to update:</b> tap <b>＋ Upload</b> → drop your PDFs/images → <b>Commit changes</b>. Uploading a file with the same name makes a new version; the old one stays in History. Then press ⟳ (or reopen this page).</div>
+<div class="stats"><div class="tile"><b id="sN">0</b><span>Files</span></div><div class="tile"><b id="sS">0 B</b><span>Total size</span></div><div class="tile"><b id="sP">0</b><span>PDFs</span></div><div class="tile"><b id="sU">—</b><span>Last commit</span></div></div>
+<div class="bar" id="chips"></div><div id="grid"><div class="empty">Connect a repository to begin.</div></div></div>
+<div style="text-align:center;position:relative;z-index:1;padding:0 0 60px"><button class="chip" id="vb">Nexus Vault v0.1 · What’s new</button></div>
+<div id="modal"><div class="sheet" id="sheet"></div></div><div id="toast"></div>
+<script>
+const VERSION='0.1';
+const LOG=[['0.1','Dec 2026',['Files load live from the GitHub repository','PDF, image, text and media preview','Version history for every file (view older versions)','Offline PDFs saved on this device, with offline list','Search, filters, sort, grid and list views','Upload / manage buttons open GitHub; only the repo owner can change files']]];
+const PRESET={owner:'sarita1983singh19-ops',repo:'Nexus-vault',path:'files',branch:'main'}; /* ← or hard-code your repo here so everyone sees it without setup */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=p=>p.split('/').map(encodeURIComponent).join('/'),ext=n=>(n.split('.').pop()||'').toLowerCase();
+const MIME={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',mp4:'video/mp4',webm:'video/webm',mp3:'audio/mpeg',wav:'audio/wav',txt:'text/plain',md:'text/plain',csv:'text/plain',json:'text/plain'};
+const K={pdf:['PDF','#ff6a2b'],img:['IMG','#5ee7ff'],doc:['DOC','#ffc766'],media:['AV','#a98bff'],other:['FILE','#8fa0b8']};
+const kindOf=n=>{const e=ext(n);return e=='pdf'?'pdf':/^(png|jpe?g|gif|webp|svg|avif)$/.test(e)?'img':/^(mp4|webm|mov|mp3|wav|ogg|m4a)$/.test(e)?'media':/^(docx?|pptx?|xlsx?|txt|md|csv|rtf|odt|json)$/.test(e)?'doc':'other'};
+const bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?(s/60|0)+'m ago':s<86400?(s/3600|0)+'h ago':s<2592000?(s/86400|0)+'d ago':new Date(t).toLocaleDateString()};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3400)};
+let CFG={...PRESET,token:''},items=[],cached=new Set(),filt='all',view='grid',cur=null,blobU=null,auto=true,lastAt=0,lastCommit=0;
+try{const s=JSON.parse(localStorage.getItem('nv-gh')||'{}');if(!PRESET.owner)CFG={...CFG,...s};view=localStorage.getItem('nv-view')||'grid';auto=localStorage.getItem('nv-auto')!='0'}catch(e){}
+const qp=new URLSearchParams(location.search);if(qp.get('repo')){const[o,r]=qp.get('repo').split('/');CFG={...CFG,owner:o,repo:r,path:qp.get('path')??CFG.path,branch:qp.get('branch')||CFG.branch}}
+const odb=new Promise((res,rej)=>{try{const r=indexedDB.open('nexus-gh',1);r.onupgradeneeded=()=>r.result.createObjectStore('o',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const oq=async(m,fn)=>{try{const d=await odb;return await new Promise((res,rej)=>{const t=d.transaction('o',m),q=fn(t.objectStore('o'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}catch(e){return null}};
+const H=()=>CFG.token?{Authorization:'Bearer '+CFG.token}:{};
+const api=p=>fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+p,{headers:{Accept:'application/vnd.github+json',...H()}});
+const ghUrl=(k,p)=>`https://github.com/${CFG.owner}/${CFG.repo}/${k}/${CFG.branch}${p?'/'+enc(p):''}`;
+async function getBlob(path,ref){const r=CFG.token?await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${enc(path)}?ref=${ref}`,{headers:{Accept:'application/vnd.github.raw',...H()}}):await fetch(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${ref}/${enc(path)}`);if(!r.ok)throw r.status;const b=await r.blob();return new Blob([b],{type:MIME[ext(path)]||b.type})}
+const key=it=>it.path+'@'+it.sha;
+async function ocSave(it){try{const b=await getBlob(it.path,CFG.branch);await oq('readwrite',s=>s.put({id:key(it),blob:b}));cached.add(key(it));return true}catch(e){return false}}
+async function load(manual){if(!CFG.owner||!CFG.repo){$('#setup').classList.add('on');$('#repo').textContent='NOT CONNECTED';return}
+$('#repo').textContent=CFG.owner+'/'+CFG.repo;$('#setup').classList.remove('on');$('#rf').innerHTML='<span class="spin">⟳</span>';
+if(!CFG._d){CFG._d=1;try{const ri=await api('');if(ri.ok){const j=await ri.json();if(j.default_branch&&CFG.branch=='main')CFG.branch=j.default_branch}}catch(e){}}
+try{const r=await api('/contents'+(CFG.path?'/'+enc(CFG.path):'')+'?ref='+encodeURIComponent(CFG.branch));if(r.status==404)throw 'nf';if(r.status==403||r.status==429)throw 'rate';if(!r.ok)throw 'err';const arr=await r.json();if(!Array.isArray(arr))throw 'nf';
+let man={};const mf=arr.find(x=>x.name=='manifest.json');if(mf){try{man=JSON.parse(await(await getBlob(mf.path,CFG.branch)).text())}catch(e){}}
+items=arr.filter(x=>x.type=='file'&&!x.name.startsWith('.')&&x.name!='manifest.json').map(x=>{const m=man[x.name]||{};return{id:x.path,path:x.path,file:x.name,name:m.title||x.name,size:x.size,sha:x.sha,url:x.download_url,tags:m.tags||[],note:m.note||''}});
+lastAt=Date.now();await oq('readwrite',s=>s.put({id:'__list',cfg:CFG.owner+'/'+CFG.repo+'/'+CFG.path,items,at:lastAt}));
+const all=await oq('readonly',s=>s.getAll())||[];const keep=new Set(items.map(key));cached=new Set();for(const o of all){if(o.id=='__list')continue;if(keep.has(o.id))cached.add(o.id);else await oq('readwrite',s=>s.delete(o.id))}
+render();if(manual)toast(items.length+' files · up to date');
+try{const c=await(await api('/commits?per_page=1&sha='+encodeURIComponent(CFG.branch)+(CFG.path?'&path='+enc(CFG.path):''))).json();lastCommit=new Date(c[0].commit.committer.date).getTime();stats()}catch(e){}
+if(auto)for(const it of items){if(kindOf(it.file)=='pdf'&&!cached.has(key(it))&&it.size<=25e6&&await ocSave(it))render()}
+}catch(e){const L=await oq('readonly',s=>s.get('__list'));const ok=L&&L.cfg==CFG.owner+'/'+CFG.repo+'/'+CFG.path;
+if(ok){items=L.items;lastAt=L.at;for(const o of await oq('readonly',s=>s.getAll())||[])if(o.id!='__list')cached.add(o.id);render()}
+toast(e=='rate'?'GitHub rate limit reached — try again in a few minutes'+(ok?' (showing saved copy)':''):e=='nf'?'Repository or folder not found — check ⚙ settings':ok?'Offline — showing your saved copy':'Couldn’t reach GitHub')}
+$('#rf').textContent='⟳'}
+function stats(){$('#sN').textContent=items.length;$('#sS').textContent=bytes(items.reduce((a,r)=>a+r.size,0));$('#sP').textContent=items.filter(r=>kindOf(r.file)=='pdf').length;$('#sU').textContent=lastCommit?ago(lastCommit):'—'}
+function render(){document.body.classList.toggle('list',view=='list');const txt=$('#q').value.toLowerCase().trim(),srt=$('#srt')?.value||'name';
+const cnt=k=>k=='all'?items.length:items.filter(r=>kindOf(r.file)==k).length;
+$('#chips').innerHTML=[['all','All'],['pdf','PDF'],['img','Images'],['doc','Docs'],['media','Media'],['other','Other']].map(([k,l])=>`<button class="chip ${filt==k?'on':''}" data-f="${k}">${l} · ${cnt(k)}</button>`).join('')+`<button class="chip" id="au">⬇ Offline PDFs: ${auto?'AUTO':'MANUAL'}</button><span class="sp"></span><select id="srt" aria-label="Sort">${[['name','Name A–Z'],['size','Largest']].map(([v,l])=>`<option value="${v}" ${v==srt?'selected':''}>${l}</option>`).join('')}</select>`;
+let a=items.filter(r=>(filt=='all'||kindOf(r.file)==filt)&&(!txt||(r.name+' '+r.tags.join(' ')+' '+r.note).toLowerCase().includes(txt)));a.sort((x,y)=>srt=='size'?y.size-x.size:x.name.localeCompare(y.name));
+$('#grid').innerHTML=a.length?a.map((r,i)=>{const k=kindOf(r.file),c=K[k];return `<article class="card" data-id="${esc(r.id)}" style="--k:${c[1]};animation-delay:${Math.min(i,12)*40}ms"><div class="th">${k=='img'&&r.url&&!CFG.token?`<img alt="" loading="lazy" src="${esc(r.url)}">`:`<b>${c[0]}</b>`}</div><h3>${esc(r.name)}</h3><p class="m">${bytes(r.size)} · ${r.sha.slice(0,7)}${cached.has(key(r))?' · ⬇ offline':''}</p>${r.tags.length?`<div class="tg">${r.tags.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</article>`}).join(''):`<div class="empty">${items.length?'No files match this filter.':CFG.owner?'No files in this folder yet — tap ＋ Upload to add the first one.':'Connect a repository to begin.'}</div>`;stats()}
+async function showBlob(b,it,label){if(blobU)URL.revokeObjectURL(blobU);blobU=null;cur.blob=b;cur.label=label||'';const k=kindOf(it.file);let pv=`<div class="big">${K[k][0]}</div>`;
+if(k=='pdf'||k=='media'||k=='img'){blobU=URL.createObjectURL(b);pv=k=='pdf'?`<iframe src="${blobU}" title="PDF preview"></iframe>`:k=='img'?`<img alt="" src="${blobU}">`:(b.type.startsWith('video')?`<video controls src="${blobU}"></video>`:`<audio controls src="${blobU}"></audio>`)}
+else if(/^(txt|md|csv|json)$/.test(ext(it.file)))pv=`<pre>${esc((await b.text()).slice(0,20000))}</pre>`;
+$('#pvb').innerHTML=pv}
+async function show(id){const it=items.find(x=>x.id==id);if(!it)return;cur=it;const c=K[kindOf(it.file)];
+$('#sheet').style.setProperty('--k',c[1]);$('#sheet').innerHTML=`<div class="pv" id="pvb" style="--k:${c[1]}"><div class="big spin">⟳</div></div><div class="ed"><h3 style="margin:0;font:800 20px var(--hd);word-break:break-word">${esc(it.name)}</h3><div class="info">${bytes(it.size)} · ${esc(it.file)} · ${it.sha.slice(0,7)}</div>${it.tags.length?`<div class="tg">${it.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${it.note?`<div>${esc(it.note)}</div>`:''}<div class="row"><button class="btn hot" id="bD">↓ Download</button><button class="btn" id="bF">${cached.has(key(it))?'✓ Saved offline · remove':'⬇ Save offline'}</button></div><div class="row"><a class="btn" href="${ghUrl('blob',it.path)}" target="_blank" rel="noopener">Manage on GitHub ↗</a><button class="btn" id="bC">Close</button></div><label>History</label><div class="hist" id="hs"><div class="info">Loading history…</div></div></div>`;$('#modal').classList.add('on');
+try{const o=await oq('readonly',s=>s.get(key(it)));await showBlob(o&&o.blob?o.blob:await getBlob(it.path,CFG.branch),it)}catch(e){$('#pvb').innerHTML='<div class="info" style="padding:20px;text-align:center">Couldn’t load the file — you may be offline.<br>Save it offline while connected.</div>'}
+try{const r=await api('/commits?path='+enc(it.path)+'&sha='+encodeURIComponent(CFG.branch)+'&per_page=8'),cs=await r.json();$('#hs').innerHTML=cs.map((c,i)=>`<div class="hi"><b>${i?'':'LATEST '}${c.sha.slice(0,7)}</b><span title="${esc(c.commit.message)}">${esc(c.commit.message.split('\n')[0])} · ${ago(new Date(c.commit.committer.date))}</span><button data-v="${c.sha}">VIEW</button></div>`).join('')||'<div class="info">No history.</div>'}catch(e){$('#hs').innerHTML='<div class="info">History unavailable offline.</div>'}}
+function close(){$('#modal').classList.remove('on');if(blobU)URL.revokeObjectURL(blobU);blobU=null;$('#sheet').innerHTML='';cur=null}
+$('#sheet').addEventListener('click',async e=>{const b=e.target.closest('button');if(b&&b.id=='bC'){close();return}if(!b||!cur)return;const it=cur;
+if(b.id=='bC')close();
+if(b.id=='bD'&&it.blob){const a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=(it.label?it.label+'_':'')+it.file;document.body.appendChild(a);a.click();a.remove();toast('Downloading…')}
+if(b.id=='bF'){if(cached.has(key(it))){await oq('readwrite',s=>s.delete(key(it)));cached.delete(key(it));toast('Offline copy removed')}else{toast('Saving…');toast(await ocSave(it)?'Saved for offline use':'Couldn’t save — check your connection')}render();const x=it;show(x.id)}
+if(b.dataset.v){try{$('#pvb').innerHTML='<div class="big spin">⟳</div>';await showBlob(await getBlob(it.path,b.dataset.v),it,b.dataset.v.slice(0,7));toast('Showing version '+b.dataset.v.slice(0,7))}catch(x){toast('Couldn’t load that version')}}});
+$('#modal').addEventListener('click',e=>{if(e.target.id=='modal')close()});
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)show(c.dataset.id)});
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||e.pointerType!='mouse'||document.body.classList.contains('list'))return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--ry',(x-.5)*14+'deg');c.style.setProperty('--rx',(.5-y)*14+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+$('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c){filt=c.dataset.f;render()}if(e.target.id=='au'){auto=!auto;try{localStorage.setItem('nv-auto',auto?'1':'0')}catch(x){}render();if(auto)load()}});
+$('#chips').addEventListener('change',render);$('#q').oninput=render;
+$('#vw').onclick=()=>{view=view=='grid'?'list':'grid';try{localStorage.setItem('nv-view',view)}catch(e){}render()};
+$('#vb').onclick=()=>{$('#sheet').style.setProperty('--k','#ffc766');$('#sheet').innerHTML=`<div class="ed" style="grid-column:1/-1"><h3 style="margin:0;font:800 20px var(--hd)">What’s new</h3>${LOG.map(v=>`<div><b style="color:var(--gold)">v${v[0]}</b> <span class="info">· ${v[1]}</span><ul style="margin:6px 0 0;padding-left:20px">${v[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<div class="row"><button class="btn" id="bC">Close</button></div></div>`;$('#modal').classList.add('on')};
+$('#rf').onclick=()=>load(true);
+$('#up').onclick=()=>{if(!CFG.owner)return toast('Connect a repository first (⚙)');window.open(`https://github.com/${CFG.owner}/${CFG.repo}/upload/${CFG.branch}${CFG.path?'/'+enc(CFG.path):''}`,'_blank','noopener')};
+$('#st').onclick=()=>{$('#fR').value=CFG.owner?CFG.owner+'/'+CFG.repo:'';$('#fP').value=CFG.path;$('#fB').value=CFG.branch;$('#fT').value=CFG.token||'';$('#setup').classList.toggle('on')};
+$('#fS').onclick=()=>{const[o,r]=$('#fR').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').split('/');if(!o||!r)return toast('Enter the repository as user/name');CFG={owner:o,repo:r,path:$('#fP').value.trim().replace(/^\/|\/$/g,''),branch:$('#fB').value.trim()||'main',token:$('#fT').value.trim()};try{localStorage.setItem('nv-gh',JSON.stringify(CFG))}catch(e){}items=[];render();load(true)};
+addEventListener('keydown',e=>{if(e.key=='Escape')close();if(e.key=='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.owner&&Date.now()-lastAt>60000)load()});
+render();load();
+</script></body></html>
